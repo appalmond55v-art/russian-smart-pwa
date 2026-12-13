@@ -1,4 +1,4 @@
-const CACHE_NAME = 'russkiy-lab-v7';
+const CACHE_NAME = 'russkiy-lab-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const CORE_ASSETS = [
   './js/settings.js',
   './js/cheatsheet.js',
   './js/drill.js',
+  './js/conversation.js',
+  './js/composition.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'

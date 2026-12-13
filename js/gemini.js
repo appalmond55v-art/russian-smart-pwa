@@ -302,3 +302,119 @@ export async function testGeminiConnection(apiKey, model) {
     modelOverride: model
   });
 }
+
+// 5. Generate a Russian composition prompt (Theme / A1-A2) with dictionary-form-only hints
+export async function generateCompositionPrompt({ theme = 'すべて', level = 'A1〜A2' } = {}) {
+  const schema = {
+    type: 'object',
+    properties: {
+      promptJa: {
+        type: 'string',
+        description: 'ロシア語に訳すための自然で短い日本語のお題（1文、露検4級〜3級レベル）'
+      },
+      targetGrammar: {
+        type: 'string',
+        description: 'このお題で意識すべき文法ポイント（20文字以内。例: 前置詞 в + 前置格）'
+      },
+      hintLemmas: {
+        type: 'array',
+        description: 'お題の英訳ならぬ露訳に使える主要単語の辞書形（原型のみ・絶対に活用/格変化させないこと）2〜4語',
+        items: {
+          type: 'object',
+          properties: {
+            lemma: { type: 'string', description: 'アクセント記号 U+0301 付きの辞書形（原型）' },
+            meaning: { type: 'string', description: '簡潔な日本語訳' },
+            posLabel: { type: 'string', description: '品詞・性（例: 名・女, 動・不完, 形）' }
+          },
+          required: ['lemma', 'meaning', 'posLabel']
+        }
+      }
+    },
+    required: ['promptJa', 'targetGrammar', 'hintLemmas']
+  };
+
+  const prompt = `あなたはロシア語検定4級〜3級（CEFR A1〜A2）の作問教師です。
+次の文法テーマに沿った、短くて実用的な日本語の露作文お題を1問作成し、JSONで返してください。
+
+テーマ: ${theme}
+レベル: ${level}
+
+厳守事項:
+- promptJa は日常でよく使う自然な1文（15〜35文字程度の日本語）にすること。
+- hintLemmas には答えの文ではなく、使う単語の「辞書形（原型・不定形・単数主格）」のみを結合アクセント記号 U+0301 付き（ё は不要）で2〜4語入れること。`;
+
+  return callGeminiStructured({ prompt, schema });
+}
+
+// 6. Grade a user's Russian composition with structured verdict, natural answer, grammar points & native paraphrase
+export async function gradeRussianComposition({ promptJa = '', userRu = '', requiredWords = [] } = {}) {
+  const cleanUserRu = String(userRu || '').trim();
+  if (!cleanUserRu) {
+    throw new Error('添削するロシア語文を入力してください。');
+  }
+
+  const schema = {
+    type: 'object',
+    properties: {
+      verdict: {
+        type: 'string',
+        enum: ['perfect', 'good', 'needs_fix'],
+        description: 'perfect=文法・語彙ともに自然で正確, good=軽微な不自然さはあるが意味は十分通じる, needs_fix=格変化・活用・語彙に明確な修正が必要'
+      },
+      naturalRu: {
+        type: 'string',
+        description: '最も自然で正しいロシア語解答（結合アクセント記号 U+0301 付き、ё は不要）'
+      },
+      naturalJa: {
+        type: 'string',
+        description: 'naturalRu に対応する自然な日本語訳'
+      },
+      grammarPoints: {
+        type: 'array',
+        items: { type: 'string' },
+        description: '文法・格変化・動詞活用・語順・綴りの具体的な解説ポイント（日本語で2〜4項目）'
+      },
+      alternativeRu: {
+        type: 'string',
+        description: 'ネイティブがよく使う別の自然な言い換え表現1つ（結合アクセント記号 U+0301 付き）'
+      },
+      alternativeNote: {
+        type: 'string',
+        description: '別表現のニュアンス解説（30文字以内）'
+      },
+      keyWord: {
+        type: 'object',
+        description: 'この文を単語帳に保存する際の代表単語（辞書形・主要変化形付き）',
+        properties: {
+          lemma: { type: 'string' },
+          meaning: { type: 'string' },
+          pos: { type: 'string', enum: ['noun', 'verb', 'adj', 'other'] },
+          posLabel: { type: 'string' },
+          forms: { type: 'string' }
+        },
+        required: ['lemma', 'meaning', 'pos', 'posLabel', 'forms']
+      }
+    },
+    required: ['verdict', 'naturalRu', 'naturalJa', 'grammarPoints', 'alternativeRu', 'alternativeNote', 'keyWord']
+  };
+
+  const reqLine = requiredWords.length
+    ? `指定単語（マイ単語帳連動）: ${requiredWords.map((w) => `${w.lemma}（${w.meaning}）`).join('、')}`
+    : '指定単語: なし';
+
+  const prompt = `あなたは日本語話者に優しく的確に教えるロシア語ネイティブ講師です。
+学習者が書いたロシア語文を添削し、JSON形式で返してください。
+
+日本語のお題・言いたい意味: ${promptJa || '（自由作文：ロシア語文から意図を汲み取って添削してください）'}
+${reqLine}
+学習者のロシア語文: ${cleanUserRu}
+
+採点・添削の厳守事項:
+- 学習者の入力にアクセント記号（́）が無くても減点しないこと（通常のスマホ入力ではアクセント記号を打たないため）。
+- е と ё の表記ゆれも基本的には許容し、必要なら補足にとどめること。
+- 格変化・前置詞の支配格・動詞の人称活用・体の選択・綴りミスがあれば、どこをどう直すべきか grammarPoints に分かりやすく箇条書きで説明すること。
+- perfect の場合でも「なぜこの格・活用が素晴らしいか」を1〜2点褒めつつ解説すること。
+- naturalRu, alternativeRu, keyWord.lemma, keyWord.forms には結合アクセント記号 U+0301 を正しく付与すること（ё は不要）。`;
+
+  return callGeminiStructured({ prompt, schema });
+}

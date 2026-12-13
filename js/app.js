@@ -14,6 +14,8 @@ import { createVocabController } from './vocab.js';
 import { createSettingsController } from './settings.js';
 import { initCheatSheetDrawer } from './cheatsheet.js';
 import { createDrillController } from './drill.js';
+import { createConversationController } from './conversation.js';
+import { createCompositionController } from './composition.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -26,6 +28,8 @@ function escapeHtml(str) {
 const VIEW_TITLES = {
   drill: '基礎ドリル',
   puzzle: '文脈パズル演習',
+  conversation: '日常会話・挨拶',
+  composition: 'AI露作文練習',
   vocab: 'マイ単語帳',
   settings: '設定・データ移行'
 };
@@ -33,6 +37,8 @@ const VIEW_TITLES = {
 let baseQuestions = [];
 let drillCtrl = null;
 let puzzleCtrl = null;
+let convCtrl = null;
+let compCtrl = null;
 let vocabCtrl = null;
 let settingsCtrl = null;
 
@@ -113,6 +119,7 @@ function navigateTo(viewName) {
   document.querySelectorAll('[data-nav]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.nav === viewName);
   });
+  document.getElementById('mobile-settings-shortcut')?.classList.toggle('is-active-icon', viewName === 'settings');
 
   const mobileTitle = document.getElementById('mobile-header-title');
   if (mobileTitle) mobileTitle.textContent = VIEW_TITLES[viewName];
@@ -121,6 +128,10 @@ function navigateTo(viewName) {
     vocabCtrl.refresh();
   } else if (viewName === 'puzzle' && puzzleCtrl) {
     puzzleCtrl.refreshStockChipsOnly();
+  } else if (viewName === 'conversation' && convCtrl) {
+    convCtrl.refresh();
+  } else if (viewName === 'composition' && compCtrl) {
+    compCtrl.refresh();
   } else if (viewName === 'settings' && settingsCtrl) {
     settingsCtrl.refresh();
   }
@@ -271,6 +282,34 @@ async function initApp() {
     navigateTo
   });
 
+  convCtrl = createConversationController({
+    onVocabChanged: (opts) => {
+      refreshGlobalIndicators(opts);
+      puzzleCtrl?.refreshStockChipsOnly();
+      settingsCtrl?.refresh();
+    },
+    onStatsChanged: () => {
+      refreshGlobalIndicators();
+      settingsCtrl?.refresh();
+    },
+    showToast,
+    openWordDetail
+  });
+
+  compCtrl = createCompositionController({
+    onVocabChanged: (opts) => {
+      refreshGlobalIndicators(opts);
+      puzzleCtrl?.refreshStockChipsOnly();
+      settingsCtrl?.refresh();
+    },
+    onStatsChanged: () => {
+      refreshGlobalIndicators();
+      settingsCtrl?.refresh();
+    },
+    showToast,
+    navigateTo
+  });
+
   vocabCtrl = createVocabController({
     onVocabChanged: (opts) => {
       refreshGlobalIndicators(opts);
@@ -305,6 +344,8 @@ async function initApp() {
 
   drillCtrl.init();
   puzzleCtrl.init();
+  convCtrl.init();
+  compCtrl.init();
   vocabCtrl.init();
   settingsCtrl.init();
   initCheatSheetDrawer();

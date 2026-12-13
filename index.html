@@ -40,6 +40,20 @@
           <span class="nav-label">文脈パズル演習</span>
         </button>
 
+        <button type="button" class="nav-item" data-nav="conversation" id="sidebar-nav-conversation">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="nav-label">💬 日常会話</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="composition" id="sidebar-nav-composition">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span class="nav-label">✍️ AI露作文</span>
+        </button>
+
         <button type="button" class="nav-item" data-nav="vocab" id="sidebar-nav-vocab">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
@@ -163,6 +177,72 @@
 
         <div id="puzzle-stage" class="puzzle-stage">
           <!-- Dynamically rendered by js/puzzle.js -->
+        </div>
+      </section>
+
+      <!-- VIEW 1.5: DAILY CONVERSATION & GREETINGS -->
+      <section class="view" id="view-conversation" aria-label="日常会話・挨拶スキル">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">💬 日常会話・挨拶スキル</h1>
+            <p class="view-subtitle">丁寧（вы）⇄ カジュアル（ты）と発音ギャップをセットで身につける30フレーズ</p>
+          </div>
+          <div class="view-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-conv-open-cheatsheet" data-open-cheatsheet>
+              <span>📖</span> 変化表
+            </button>
+          </div>
+        </div>
+
+        <div class="conv-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="会話練習モード">
+            <button type="button" class="seg-btn is-active" id="btn-conv-mode-cards">フレーズ＆シャドーイング</button>
+            <button type="button" class="seg-btn" id="btn-conv-mode-chunks">チャンク並べ替え</button>
+          </div>
+
+          <div class="segmented-control segmented-register" role="tablist" aria-label="丁寧・カジュアル切替">
+            <button type="button" class="seg-btn is-active" id="btn-conv-formal">🎩 丁寧 (вы)</button>
+            <button type="button" class="seg-btn" id="btn-conv-casual">😊 カジュアル (ты)</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="conv-category-bar" role="tablist" aria-label="シーンカテゴリ">
+          <button type="button" class="filter-pill is-active" data-conv-cat="all">すべて</button>
+          <button type="button" class="filter-pill" data-conv-cat="greetings">挨拶・別れ</button>
+          <button type="button" class="filter-pill" data-conv-cat="gratitude">感謝・謝罪</button>
+          <button type="button" class="filter-pill" data-conv-cat="cafe">カフェ・買い物</button>
+          <button type="button" class="filter-pill" data-conv-cat="directions">道案内・移動</button>
+          <button type="button" class="filter-pill" data-conv-cat="feelings">体調・感情</button>
+          <button type="button" class="filter-pill" data-conv-cat="reactions">相槌・聞き返し</button>
+        </div>
+
+        <div id="conv-stage" class="conv-stage">
+          <!-- Dynamically rendered by js/conversation.js -->
+        </div>
+      </section>
+
+      <!-- VIEW 1.8: AI RUSSIAN COMPOSITION PRACTICE -->
+      <section class="view" id="view-composition" aria-label="AI露作文練習">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">✍️ AI露作文練習</h1>
+            <p class="view-subtitle">自分の言葉でロシア語1文を書き、Gemini APIから格変化・活用の丁寧な添削を受けましょう</p>
+          </div>
+          <div class="view-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-comp-open-cheatsheet" data-open-cheatsheet>
+              <span>📖</span> 変化表
+            </button>
+          </div>
+        </div>
+
+        <div class="segmented-control comp-mode-bar" id="comp-mode-bar" role="tablist" aria-label="露作文モード">
+          <button type="button" class="seg-btn is-active" data-comp-mode="theme">テーマ別お題</button>
+          <button type="button" class="seg-btn" data-comp-mode="vocab">マイ単語帳連動</button>
+          <button type="button" class="seg-btn" data-comp-mode="free">自由作文・1文日記</button>
+        </div>
+
+        <div id="comp-stage" class="comp-stage">
+          <!-- Dynamically rendered by js/composition.js -->
         </div>
       </section>
 
@@ -418,7 +498,21 @@
         <span class="bottom-nav-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
         </span>
-        <span>文脈パズル</span>
+        <span>パズル</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="conversation" id="bottom-nav-conversation">
+        <span class="bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span>日常会話</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="composition" id="bottom-nav-composition">
+        <span class="bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </span>
+        <span>AI露作文</span>
       </button>
 
       <button type="button" class="bottom-nav-item" data-nav="vocab" id="bottom-nav-vocab">
@@ -426,14 +520,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
           <span class="bottom-badge" id="bottom-vocab-badge">15</span>
         </span>
-        <span>マイ単語帳</span>
-      </button>
-
-      <button type="button" class="bottom-nav-item" data-nav="settings" id="bottom-nav-settings">
-        <span class="bottom-nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-        </span>
-        <span>設定・移行</span>
+        <span>単語帳</span>
       </button>
     </nav>
   </div>
