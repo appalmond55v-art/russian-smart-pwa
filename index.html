@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#254EDB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Русский Lab" />
+  <title>Русский Lab — ロシア語文脈パズル＆スマート単語帳</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- iPad / Desktop Sidebar -->
+    <aside class="sidebar" aria-label="メインナビゲーション">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Я</div>
+        <div class="brand-copy">
+          <div class="brand-title">Русский Lab</div>
+          <div class="brand-sub">文脈パズル＆スマート単語帳</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-nav="puzzle" id="sidebar-nav-puzzle">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+          </span>
+          <span class="nav-label">文脈パズル演習</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="vocab" id="sidebar-nav-vocab">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+          </span>
+          <span class="nav-label">マイ単語帳</span>
+          <span class="nav-badge" id="sidebar-vocab-badge">15</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="settings" id="sidebar-nav-settings">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="nav-label">設定・移行</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <div class="stat-mini">
+          <span class="stat-mini-label">今日の演習</span>
+          <strong class="stat-mini-val" id="sidebar-today-count">0</strong>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-label">連続学習</span>
+          <strong class="stat-mini-val"><span id="sidebar-streak-count">1</span>日</strong>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-label">単語定着</span>
+          <strong class="stat-mini-val" id="sidebar-mastered-ratio">0%</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="pwa-pill" id="pwa-status-pill">PWA オフライン対応</div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <div class="mobile-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">Я</span>
+        <span class="mobile-title" id="mobile-header-title">文脈パズル演習</span>
+      </div>
+      <div class="mobile-header-actions">
+        <span class="streak-chip" title="今日の演習数">🔥 <span id="mobile-today-count">0</span></span>
+        <button type="button" class="icon-btn" id="mobile-settings-shortcut" aria-label="設定を開く" title="設定・JSON移行">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- VIEW 1: CONTEXT PUZZLE EXERCISE -->
+      <section class="view is-active" id="view-puzzle" aria-label="文脈パズル演習">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">文脈パズル演習</h1>
+            <p class="view-subtitle">ロシア語の格変化・動詞活用を文脈の中で組み立てて定着させましょう</p>
+          </div>
+          <button type="button" class="btn btn-ai btn-sm" id="btn-open-ai-question">
+            <span>✨</span> AI問題を追加
+          </button>
+        </div>
+
+        <div class="filter-bar" id="puzzle-filter-bar" role="tablist" aria-label="問題フィルタ">
+          <button type="button" class="filter-pill is-active" data-pfilter="all">すべて</button>
+          <button type="button" class="filter-pill" data-pfilter="due">復習優先</button>
+          <button type="button" class="filter-pill" data-pfilter="cases">格変化</button>
+          <button type="button" class="filter-pill" data-pfilter="verbs">動詞・移動</button>
+          <button type="button" class="filter-pill" data-pfilter="custom">AI追加問題</button>
+        </div>
+
+        <div id="puzzle-stage" class="puzzle-stage">
+          <!-- Dynamically rendered by js/puzzle.js -->
+        </div>
+      </section>
+
+      <!-- VIEW 2: SMART VOCABULARY BOOK -->
+      <section class="view" id="view-vocab" aria-label="マイ単語帳">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">マイ単語帳</h1>
+            <p class="view-subtitle">辞書形＋主要変化形＋文脈例文をセットで記憶</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-open-add-word">
+            <span>＋</span> 新規単語を追加
+          </button>
+        </div>
+
+        <!-- Vocab Summary Strip -->
+        <div class="vocab-summary-bar" id="vocab-summary-bar">
+          <div class="summary-metric">
+            <span class="summary-label">登録語数</span>
+            <strong class="summary-value" id="vocab-total-count">0</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="summary-label">未定着</span>
+            <strong class="summary-value text-amber" id="vocab-unmastered-count">0</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="summary-label">定着済</span>
+            <strong class="summary-value text-emerald" id="vocab-mastered-count">0</strong>
+          </div>
+          <div class="summary-progress-wrap">
+            <div class="summary-progress-head">
+              <span>定着率</span>
+              <strong id="vocab-mastery-pct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="vocab-mastery-bar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Switcher & Direction Toggle -->
+        <div class="vocab-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="表示モード">
+            <button type="button" class="seg-btn is-active" data-vmode="cards" id="btn-vocab-mode-cards">カード演習</button>
+            <button type="button" class="seg-btn" data-vmode="list" id="btn-vocab-mode-list">一覧リスト</button>
+          </div>
+
+          <button type="button" class="direction-toggle" id="btn-vocab-direction" title="出題方向を切り替え">
+            <span class="dir-pill" id="vocab-direction-label">🇷🇺 ロシア語 → 🇯🇵 日本語</span>
+          </button>
+        </div>
+
+        <!-- Card Exercise Mode -->
+        <div id="vocab-cards-panel" class="vocab-cards-panel">
+          <div class="deck-filter-row" id="vocab-deck-filter-row">
+            <button type="button" class="filter-pill is-active" data-deckfilter="all">すべて</button>
+            <button type="button" class="filter-pill" data-deckfilter="unmastered">未定着のみ</button>
+            <button type="button" class="filter-pill" data-deckfilter="noun">名詞</button>
+            <button type="button" class="filter-pill" data-deckfilter="verb">動詞</button>
+            <button type="button" class="filter-pill" data-deckfilter="adj">形容詞</button>
+            <button type="button" class="filter-pill" data-deckfilter="other">その他</button>
+          </div>
+
+          <div id="flashcard-deck-root" class="flashcard-deck-root">
+            <!-- Dynamically rendered by js/vocab.js -->
+          </div>
+        </div>
+
+        <!-- List & Search Mode -->
+        <div id="vocab-list-panel" class="vocab-list-panel is-hidden">
+          <div class="list-controls">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="vocab-search-input" placeholder="ロシア語（アクセント有無OK）・意味・例文で検索…" autocomplete="off" />
+            </div>
+            <div class="list-filter-groups">
+              <div class="filter-bar" id="vocab-pos-filters">
+                <button type="button" class="filter-pill is-active" data-pos="all">全品詞</button>
+                <button type="button" class="filter-pill" data-pos="noun">名詞</button>
+                <button type="button" class="filter-pill" data-pos="verb">動詞</button>
+                <button type="button" class="filter-pill" data-pos="adj">形容詞</button>
+                <button type="button" class="filter-pill" data-pos="other">その他</button>
+              </div>
+              <div class="filter-bar" id="vocab-mastery-filters">
+                <button type="button" class="filter-pill is-active" data-mastery="all">全ステータス</button>
+                <button type="button" class="filter-pill" data-mastery="unmastered">未定着のみ</button>
+                <button type="button" class="filter-pill" data-mastery="mastered">定着済</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vocab-list-meta" id="vocab-list-meta"></div>
+          <div id="vocab-list-grid" class="vocab-list-grid">
+            <!-- Dynamically rendered by js/vocab.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SETTINGS & JSON BACKUP / MIGRATION -->
+      <section class="view" id="view-settings" aria-label="設定とバックアップ">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">設定・データ移行</h1>
+            <p class="view-subtitle">Gemini APIキー・音声/効果音・iPhone ⇄ iPad の一括JSONバックアップ</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Gemini API Card -->
+          <div class="card settings-card">
+            <div class="card-head">
+              <h2>Gemini API 設定</h2>
+              <span class="badge badge-ai">AI単語補完 / AI例文 / AI類題</span>
+            </div>
+            <p class="card-desc">APIキーはこの端末の <code>localStorage</code> にのみ保存され、Google Gemini Interactions API との通信に直接使用されます。</p>
+            <div class="form-group">
+              <label for="setting-api-key">Gemini API キー</label>
+              <div class="input-with-action">
+                <input type="password" id="setting-api-key" placeholder="AIza..." autocomplete="off" />
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-api-visibility">表示</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setting-model">使用モデル</label>
+              <select id="setting-model">
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen（推奨・高速バランス）</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（超軽量・最速）</option>
+                <option value="gemini-4-neon">gemini-4-neon（高精度）</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="btn-save-api-settings">API設定を保存</button>
+              <button type="button" class="btn btn-secondary" id="btn-test-api">接続テスト</button>
+            </div>
+            <div id="api-test-status" class="inline-status"></div>
+          </div>
+
+          <!-- Learning & Sound Preferences -->
+          <div class="card settings-card">
+            <div class="card-head">
+              <h2>学習・サウンド設定</h2>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-row-title">疑似ハプティクス効果音</div>
+                <div class="setting-row-desc">パズル装着・フリップ・スワイプ時の触覚サウンド（Web Audio）</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-sound-enabled" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-row-title">ロシア語音声読み上げ速度</div>
+                <div class="setting-row-desc">Web Speech API（ru-RU）の再生スピード: <strong id="setting-rate-val">0.9x</strong></div>
+              </div>
+              <div class="rate-control">
+                <input type="range" id="setting-speech-rate" min="0.6" max="1.3" step="0.1" value="0.9" />
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-test-speech">🔊 試聴</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-row-title">カラーテーマ</div>
+                <div class="setting-row-desc">ライト／ダーク外観を切り替え</div>
+              </div>
+              <div class="segmented-control segmented-sm">
+                <button type="button" class="seg-btn is-active" data-theme-choice="light">ライト</button>
+                <button type="button" class="seg-btn" data-theme-choice="dark">ダーク</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unified JSON Export / Import -->
+          <div class="card settings-card settings-card-wide">
+            <div class="card-head">
+              <h2>JSONコピー／復元（iPhone ⇄ iPad データ移行）</h2>
+              <span class="badge badge-primary">単語帳・SRS・追加問題 一括対応</span>
+            </div>
+            <p class="card-desc">演習のSRS履歴、AI追加問題、マイ単語帳（変化形・例文・AI生成例文・定着度）を1つのJSONにまとめて別端末へ移行できます。</p>
+
+            <div class="backup-inventory" id="backup-inventory">
+              <div class="inv-chip">📚 単語帳: <strong id="inv-vocab-count">0</strong>語</div>
+              <div class="inv-chip">📈 演習SRS: <strong id="inv-srs-count">0</strong>件</div>
+              <div class="inv-chip">✨ AI追加問題: <strong id="inv-custom-count">0</strong>問</div>
+            </div>
+
+            <div class="backup-columns">
+              <div class="backup-col">
+                <h3>1. データを書き出す（エクスポート）</h3>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="export-include-apikey" />
+                  <span>Gemini APIキーもJSONに含める（安全な場所での移行時のみ）</span>
+                </label>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-primary" id="btn-export-copy">📋 JSONをコピー</button>
+                  <button type="button" class="btn btn-secondary" id="btn-export-download">⬇ JSONファイル保存</button>
+                </div>
+                <textarea id="backup-export-textarea" class="json-textarea" rows="6" readonly placeholder="「JSONをコピー」を押すとバックアップJSONが表示されます"></textarea>
+              </div>
+
+              <div class="backup-col">
+                <h3>2. データを取り込む（インポート復元）</h3>
+                <div class="restore-mode-row">
+                  <label class="radio-pill">
+                    <input type="radio" name="restore-mode" value="replace" checked />
+                    <span>完全復元（上書き）</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="restore-mode" value="merge" />
+                    <span>既存データに統合</span>
+                  </label>
+                </div>
+                <textarea id="backup-import-textarea" class="json-textarea" rows="6" placeholder="別端末でコピーしたJSONをここに貼り付けてください…"></textarea>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-emerald" id="btn-import-restore">♻ JSONから復元</button>
+                  <label class="btn btn-ghost btn-sm file-upload-btn">
+                    📂 ファイル読込
+                    <input type="file" id="backup-file-input" accept="application/json,.json" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="danger-zone">
+              <div>
+                <div class="danger-title">学習データの初期化</div>
+                <div class="danger-desc">SRS履歴とカスタム問題を消去し、プリセット単語15語に戻します（APIキーは保持）。</div>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all-data">初期データにリセット</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="モバイルナビゲーション">
+      <button type="button" class="bottom-nav-item is-active" data-nav="puzzle" id="bottom-nav-puzzle">
+        <span class="bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+        </span>
+        <span>文脈パズル演習</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="vocab" id="bottom-nav-vocab">
+        <span class="bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+          <span class="bottom-badge" id="bottom-vocab-badge">15</span>
+        </span>
+        <span>マイ単語帳</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="settings" id="bottom-nav-settings">
+        <span class="bottom-nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span>設定・移行</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT WORD WITH AI AUTO-COMPLETE -->
+  <div class="modal-backdrop is-hidden" id="modal-word" role="dialog" aria-modal="true" aria-labelledby="modal-word-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-word-title">新規単語を追加</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-word" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-assist-box">
+          <label for="ai-word-input">ロシア語を1語入力（辞書形でも変化形でもOK）</label>
+          <div class="ai-assist-row">
+            <input type="text" id="ai-word-input" placeholder="例: кни́гу, чита́ют, дру́гу, пойти́" autocomplete="off" />
+            <button type="button" class="btn btn-ai" id="btn-ai-autocomplete">
+              <span>✨</span> AIで自動補完
+            </button>
+          </div>
+          <div id="ai-word-status" class="inline-status"></div>
+        </div>
+
+        <form id="word-form" class="word-form">
+          <input type="hidden" id="word-field-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="word-field-lemma">辞書形（アクセント記号付き） <span class="req">*</span></label>
+              <input type="text" id="word-field-lemma" required placeholder="例: кни́га" />
+            </div>
+            <div class="form-group">
+              <label for="word-field-meaning">日本語訳 <span class="req">*</span></label>
+              <input type="text" id="word-field-meaning" required placeholder="例: 本" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="word-field-pos">品詞カテゴリ</label>
+              <select id="word-field-pos">
+                <option value="noun">名詞</option>
+                <option value="verb">動詞</option>
+                <option value="adj">形容詞</option>
+                <option value="other">その他（副詞・前置詞など）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="word-field-poslabel">品詞・性ラベル</label>
+              <input type="text" id="word-field-poslabel" placeholder="例: 名・女 / 動・不完 / 形" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="word-field-forms">主要変化形（名詞: 生格・対格 / 動詞: я・они́）</label>
+            <input type="text" id="word-field-forms" placeholder="例: 生: кни́ги / 対: кни́гу" />
+          </div>
+
+          <div class="form-group">
+            <label for="word-field-sentence">文脈例文（ロシア語）</label>
+            <input type="text" id="word-field-sentence" placeholder="例: Я ка́ждое у́тро чита́ю интере́сную кни́гу." />
+          </div>
+
+          <div class="form-group">
+            <label for="word-field-sentence-ja">例文の日本語訳</label>
+            <input type="text" id="word-field-sentence-ja" placeholder="例: 私は毎朝、面白い本を読みます。" />
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-word">キャンセル</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-word">単語帳に登録</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: WORD QUICK DETAIL POPOVER -->
+  <div class="modal-backdrop is-hidden" id="modal-word-detail" role="dialog" aria-modal="true" aria-labelledby="modal-detail-lemma">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div class="detail-head-title">
+          <h2 id="modal-detail-lemma"></h2>
+          <span class="pos-pill" id="modal-detail-pos"></span>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-word-detail" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="modal-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: AI NEW PUZZLE QUESTION MODAL -->
+  <div class="modal-backdrop is-hidden" id="modal-ai-question" role="dialog" aria-modal="true" aria-labelledby="modal-aiq-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="modal-aiq-title">✨ AIで新しいパズル問題を作成</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="modal-ai-question" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-desc">テーマとレベルを選ぶと、Gemini APIが格変化・活用の穴埋めパズルと重要単語チップを自動生成します。</p>
+        <div class="form-group">
+          <label for="aiq-topic">文法テーマ</label>
+          <input type="text" id="aiq-topic" value="生格・対格の使い分け" placeholder="例: 移動の動詞 / 造格 / 完了体過去" />
+        </div>
+        <div class="form-group">
+          <label for="aiq-level">レベル</label>
+          <select id="aiq-level">
+            <option value="A1">A1（入門・露検4級）</option>
+            <option value="A2" selected>A2（初級・露検3級）</option>
+            <option value="B1">B1（中級・露検2級）</option>
+          </select>
+        </div>
+        <div id="aiq-status" class="inline-status"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-ai-question">キャンセル</button>
+          <button type="button" class="btn btn-ai" id="btn-generate-ai-question">✨ 生成して演習へ追加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

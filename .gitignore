@@ -1,0 +1,25 @@
+# Local verification server scripts & binaries
+serve.ps1
+StaticServer.cs
+*.exe
+*.pdb
+*.dll
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+tmp/
+temp/
