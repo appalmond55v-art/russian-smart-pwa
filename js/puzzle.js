@@ -185,7 +185,6 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
 
     const stampRight = cardEl.querySelector('.stamp-right');
     const stampLeft = cardEl.querySelector('.stamp-left');
-    const stampUp = cardEl.querySelector('.stamp-up');
 
     cardEl.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button, a, input, select, textarea')) return;
@@ -213,7 +212,6 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
 
       if (stampRight) stampRight.style.opacity = dx > 20 && absX >= absY ? Math.min(1, (dx - 20) / 70) : 0;
       if (stampLeft) stampLeft.style.opacity = dx < -20 && absX >= absY ? Math.min(1, (-dx - 20) / 70) : 0;
-      if (stampUp) stampUp.style.opacity = dy < -24 && absY > absX ? Math.min(1, (-dy - 24) / 65) : 0;
     });
 
     function endDrag(e) {
@@ -229,11 +227,8 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
         commitSwipe(cardEl, 'right', q);
       } else if (dx < -92 && absX >= absY) {
         commitSwipe(cardEl, 'left', q);
-      } else if (dy < -88 && absY > absX) {
-        resetCardTransform(cardEl, stampRight, stampLeft, stampUp);
-        triggerAiFollowUp(q);
       } else {
-        resetCardTransform(cardEl, stampRight, stampLeft, stampUp);
+        resetCardTransform(cardEl, stampRight, stampLeft);
       }
     }
 
@@ -461,7 +456,6 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
 
           <div class="swipe-guide">
             <span>← 左スワイプ: 要復習</span>
-            <span>↑ 上スワイプ: AI類題</span>
             <span>右スワイプ: 定着 →</span>
           </div>
           <div class="swipe-controls">
@@ -486,7 +480,6 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
       <article class="puzzle-card${state.answered ? ' is-swipeable' : ''}" id="active-puzzle-card">
         <div class="swipe-stamp stamp-right">定着 ✓</div>
         <div class="swipe-stamp stamp-left">要復習 ↺</div>
-        <div class="swipe-stamp stamp-up">✨ AI類題</div>
 
         <div class="puzzle-meta-row">
           <div class="puzzle-meta-left">

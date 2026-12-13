@@ -9,6 +9,7 @@ import {
   loadSettings,
   loadVocab,
   normalizeLemma,
+  previewNextIntervalLabel,
   saveSettings,
   updateVocabSrs,
   upsertVocabWord
@@ -43,6 +44,7 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
   const modeListBtn = document.getElementById('btn-vocab-mode-list');
   const directionBtn = document.getElementById('btn-vocab-direction');
   const directionLabelEl = document.getElementById('vocab-direction-label');
+  const shuffleBtn = document.getElementById('btn-vocab-shuffle');
   const cardsPanelEl = document.getElementById('vocab-cards-panel');
   const listPanelEl = document.getElementById('vocab-list-panel');
   const deckFilterRowEl = document.getElementById('vocab-deck-filter-row');
@@ -77,6 +79,8 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
     mode: 'cards', // 'cards' | 'list'
     direction: loadSettings().vocabDirection || 'ru-ja',
     deckFilter: 'all', // 'all' | 'unmastered' | 'noun' | 'verb' | 'adj' | 'other'
+    shuffle: Boolean(loadSettings().vocabShuffle),
+    isAnimating: false,
     deckIds: [],
     deckIndex: 0,
     isFlipped: false,
@@ -111,9 +115,15 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
         ? '🇷🇺 ロシア語 → 🇯🇵 日本語'
         : '🇯🇵 日本語 → 🇷🇺 ロシア語';
     directionBtn.classList.toggle('is-hidden', state.mode !== 'cards');
+    if (shuffleBtn) {
+      shuffleBtn.classList.toggle('is-hidden', state.mode !== 'cards');
+      shuffleBtn.classList.toggle('is-active', state.shuffle);
+      shuffleBtn.setAttribute('aria-pressed', String(state.shuffle));
+      shuffleBtn.textContent = state.shuffle ? '🔀 シャッフルON' : '🔀 シャッフル';
+    }
   }
 
-  function buildDeck(focusWordId = null) {
+  function buildDeck(focusWordId = null, { reshuffle = false } = {}) {
     const all = loadVocab();
     let filtered = all.filter((w) => {
       if (state.deckFilter === 'all') return true;
@@ -121,16 +131,29 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
       return w.pos === state.deckFilter;
     });
 
-    // Prioritize review -> learning -> new -> mastered
-    const rank = { review: 0, learning: 1, new: 2, mastered: 3 };
-    filtered.sort((a, b) => {
-      const ra = rank[a.srs?.status || 'new'] ?? 2;
-      const rb = rank[b.srs?.status || 'new'] ?? 2;
-      if (ra !== rb) return ra - rb;
-      return (a.srs?.nextReviewAt || 0) - (b.srs?.nextReviewAt || 0);
-    });
+    if (state.shuffle) {
+      // 既存のシャッフル順は維持し、新しく加わった単語だけランダムに末尾へ追加
+      const filteredIds = new Set(filtered.map((w) => w.id));
+      const kept = reshuffle ? [] : state.deckIds.filter((id) => filteredIds.has(id));
+      const keptSet = new Set(kept);
+      const fresh = filtered.filter((w) => !keptSet.has(w.id)).map((w) => w.id);
+      for (let i = fresh.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
+      }
+      state.deckIds = [...kept, ...fresh];
+    } else {
+      // Prioritize review -> learning -> new -> mastered
+      const rank = { review: 0, learning: 1, new: 2, mastered: 3 };
+      filtered.sort((a, b) => {
+        const ra = rank[a.srs?.status || 'new'] ?? 2;
+        const rb = rank[b.srs?.status || 'new'] ?? 2;
+        if (ra !== rb) return ra - rb;
+        return (a.srs?.nextReviewAt || 0) - (b.srs?.nextReviewAt || 0);
+      });
+      state.deckIds = filtered.map((w) => w.id);
+    }
 
-    state.deckIds = filtered.map((w) => w.id);
     if (focusWordId) {
       const idx = state.deckIds.indexOf(focusWordId);
       state.deckIndex = idx >= 0 ? idx : 0;
@@ -160,41 +183,40 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
     }
   }
 
-  function commitFlashcardSwipe(wrapEl, direction, word) {
-    if (!word) return;
-    if (direction === 'right') {
-      play('swipeRight');
-      const updated = updateVocabSrs(word.id, 'good');
-      onVocabChanged({ animateBadge: false });
-      onStatsChanged();
-      if (wrapEl) {
-        wrapEl.style.transform = 'translate3d(420px, -18px, 0) rotate(16deg)';
-        wrapEl.style.opacity = '0';
-      }
-      const nextLabel = formatIntervalLabel(updated?.srs);
-      showToast(`「${word.lemma}」を定着に更新（${nextLabel}）`, 'success');
-      setTimeout(() => advanceDeck(false), 210);
-    } else if (direction === 'left') {
-      play('swipeLeft');
-      updateVocabSrs(word.id, 'again');
-      onVocabChanged({ animateBadge: false });
-      onStatsChanged();
-      if (wrapEl) {
-        wrapEl.style.transform = 'translate3d(-420px, -18px, 0) rotate(-16deg)';
-        wrapEl.style.opacity = '0';
-      }
-      showToast(`「${word.lemma}」を要復習に設定しました`, 'info');
-      setTimeout(() => advanceDeck(true), 210);
+  const RATING_ORDER = ['again', 'hard', 'good', 'easy'];
+  const RATING_META = {
+    again: { label: 'もう一度', sound: 'swipeLeft', dir: -1, requeue: 2, toast: 'info' },
+    hard: { label: '難しい', sound: 'swipeLeft', dir: -1, requeue: 5, toast: 'info' },
+    good: { label: '普通', sound: 'swipeRight', dir: 1, requeue: 0, toast: 'success' },
+    easy: { label: '簡単', sound: 'correct', dir: 1, requeue: 0, toast: 'success' }
+  };
+
+  function rateCard(wrapEl, rating, word) {
+    if (!word || state.isAnimating) return;
+    const meta = RATING_META[rating] || RATING_META.good;
+    state.isAnimating = true;
+    play(meta.sound);
+    const updated = updateVocabSrs(word.id, rating);
+    onVocabChanged({ animateBadge: false });
+    onStatsChanged();
+    if (wrapEl) {
+      wrapEl.style.transform = `translate3d(${meta.dir * 420}px, -18px, 0) rotate(${meta.dir * 16}deg)`;
+      wrapEl.style.opacity = '0';
     }
+    showToast(`「${word.lemma}」→ ${meta.label}（${formatIntervalLabel(updated?.srs)}）`, meta.toast);
+    setTimeout(() => {
+      state.isAnimating = false;
+      advanceDeck(meta.requeue);
+    }, 210);
   }
 
-  function advanceDeck(requeueCurrent) {
+  function advanceDeck(requeueOffset = 0) {
     if (state.deckIds.length === 0) {
       renderCards();
       return;
     }
 
-    if (state.deckFilter === 'unmastered' && !requeueCurrent) {
+    if (state.deckFilter === 'unmastered' && !requeueOffset) {
       const currentWord = getCurrentWord();
       if (currentWord?.srs?.status === 'mastered') {
         state.deckIds.splice(state.deckIndex, 1);
@@ -206,9 +228,9 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
       }
     }
 
-    if (requeueCurrent && state.deckIds.length > 1) {
+    if (requeueOffset > 0 && state.deckIds.length > 1) {
       const [id] = state.deckIds.splice(state.deckIndex, 1);
-      const insertAt = Math.min(state.deckIds.length, state.deckIndex + 2);
+      const insertAt = Math.min(state.deckIds.length, state.deckIndex + requeueOffset);
       state.deckIds.splice(insertAt, 0, id);
       if (state.deckIndex >= state.deckIds.length) state.deckIndex = 0;
     } else {
@@ -257,7 +279,6 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
 
     const stampRight = wrapEl.querySelector('.stamp-right');
     const stampLeft = wrapEl.querySelector('.stamp-left');
-    const stampUp = wrapEl.querySelector('.stamp-up');
 
     wrapEl.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button, a, input, select, textarea')) return;
@@ -287,7 +308,6 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
 
       if (stampRight) stampRight.style.opacity = dx > 18 && absX >= absY ? Math.min(1, (dx - 18) / 68) : 0;
       if (stampLeft) stampLeft.style.opacity = dx < -18 && absX >= absY ? Math.min(1, (-dx - 18) / 68) : 0;
-      if (stampUp) stampUp.style.opacity = dy < -22 && absY > absX ? Math.min(1, (-dy - 22) / 62) : 0;
     });
 
     function resetDrag() {
@@ -295,7 +315,6 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
       wrapEl.style.opacity = '';
       if (stampRight) stampRight.style.opacity = 0;
       if (stampLeft) stampLeft.style.opacity = 0;
-      if (stampUp) stampUp.style.opacity = 0;
     }
 
     function finishPointer(e) {
@@ -314,12 +333,9 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
       const absY = Math.abs(dy);
 
       if (dx > 85 && absX >= absY) {
-        commitFlashcardSwipe(wrapEl, 'right', word);
+        rateCard(wrapEl, 'good', word);
       } else if (dx < -85 && absX >= absY) {
-        commitFlashcardSwipe(wrapEl, 'left', word);
-      } else if (dy < -80 && absY > absX) {
-        resetDrag();
-        triggerAiExamples(word);
+        rateCard(wrapEl, 'again', word);
       } else {
         resetDrag();
       }
@@ -411,9 +427,8 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
       <div class="flashcard-stage">
         ${state.deckIds.length > 1 ? '<div class="flashcard-ghost" aria-hidden="true"></div>' : ''}
         <div class="flashcard-swipe-wrap" id="active-flashcard-wrap">
-          <div class="swipe-stamp stamp-right">定着 ✓</div>
-          <div class="swipe-stamp stamp-left">要復習 ↺</div>
-          <div class="swipe-stamp stamp-up">✨ AI例文×2</div>
+          <div class="swipe-stamp stamp-right">普通 ✓</div>
+          <div class="swipe-stamp stamp-left">もう一度 ↺</div>
 
           <div class="flashcard-inner${state.isFlipped ? ' is-flipped' : ''}" id="active-flashcard-inner">
             <!-- FRONT FACE -->
@@ -472,18 +487,20 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
 
       <div class="deck-flip-row">
         <button type="button" class="btn btn-ghost btn-sm" id="btn-fc-flip">${state.isFlipped ? '↻ 表面に戻す' : '↻ 裏返して答えを見る'}</button>
+        <button type="button" class="btn btn-ai-outline btn-sm" id="btn-fc-ai" ${state.isGeneratingExamples ? 'disabled' : ''}>${state.isGeneratingExamples ? '<span class="spinner"></span> 生成中…' : '✨ AIで例文を2つ作る'}</button>
       </div>
 
-      <div class="swipe-guide">
-        <span>← 左: 要復習</span>
-        <span>↑ 上: AI例文×2</span>
-        <span>右: 定着 →</span>
+      <div class="rating-head">
+        <span>理解度を評価</span>
+        <span class="rating-head-hint">キー 1〜4 ／ ←もう一度・普通→ スワイプ</span>
       </div>
-
-      <div class="swipe-controls">
-        <button type="button" class="swipe-btn swipe-btn-left" id="btn-fc-again">← 要復習</button>
-        <button type="button" class="swipe-btn swipe-btn-up" id="btn-fc-ai" ${state.isGeneratingExamples ? 'disabled' : ''}>✨ AI例文×2</button>
-        <button type="button" class="swipe-btn swipe-btn-right" id="btn-fc-good">定着 →</button>
+      <div class="rating-controls">
+        ${RATING_ORDER.map((r, i) => `
+          <button type="button" class="rating-btn rating-${r}" data-rate="${r}" title="キー ${i + 1}">
+            <span class="rating-label">${RATING_META[r].label}</span>
+            <span class="rating-interval">${previewNextIntervalLabel(word.srs, r)}</span>
+          </button>
+        `).join('')}
       </div>
     `;
 
@@ -500,8 +517,9 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
     });
 
     deckRootEl.querySelector('#btn-fc-flip')?.addEventListener('click', flipCard);
-    deckRootEl.querySelector('#btn-fc-again')?.addEventListener('click', () => commitFlashcardSwipe(wrapEl, 'left', word));
-    deckRootEl.querySelector('#btn-fc-good')?.addEventListener('click', () => commitFlashcardSwipe(wrapEl, 'right', word));
+    deckRootEl.querySelectorAll('[data-rate]').forEach((btn) => {
+      btn.addEventListener('click', () => rateCard(wrapEl, btn.dataset.rate, word));
+    });
     deckRootEl.querySelector('#btn-fc-ai')?.addEventListener('click', () => triggerAiExamples(word));
 
     attachFlashcardGestures(wrapEl, word);
@@ -765,13 +783,23 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
     renderCards();
   });
 
+  shuffleBtn?.addEventListener('click', () => {
+    play('flip');
+    state.shuffle = !state.shuffle;
+    saveSettings({ vocabShuffle: state.shuffle });
+    state.deckIndex = 0;
+    buildDeck(null, { reshuffle: true });
+    renderCards();
+    showToast(state.shuffle ? '🔀 カードをランダムにシャッフルしました' : '優先度順（もう一度 → 学習中 → 未学習）に戻しました', 'info');
+  });
+
   deckFilterRowEl.addEventListener('click', (e) => {
     const pill = e.target.closest('.filter-pill');
     if (!pill) return;
     play('tap');
     state.deckFilter = pill.dataset.deckfilter;
     updateDeckFilterPills();
-    buildDeck();
+    buildDeck(null, { reshuffle: true });
     renderCards();
   });
 
@@ -812,15 +840,15 @@ export function createVocabController({ onVocabChanged, onStatsChanged, showToas
     if (e.code === 'Space') {
       e.preventDefault();
       flipCard();
+    } else if (['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Numpad1', 'Numpad2', 'Numpad3', 'Numpad4'].includes(e.code)) {
+      e.preventDefault();
+      rateCard(wrapEl, RATING_ORDER[Number(e.code.slice(-1)) - 1], word);
     } else if (e.code === 'ArrowRight') {
       e.preventDefault();
-      commitFlashcardSwipe(wrapEl, 'right', word);
+      rateCard(wrapEl, 'good', word);
     } else if (e.code === 'ArrowLeft') {
       e.preventDefault();
-      commitFlashcardSwipe(wrapEl, 'left', word);
-    } else if (e.code === 'ArrowUp') {
-      e.preventDefault();
-      triggerAiExamples(word);
+      rateCard(wrapEl, 'again', word);
     } else if (e.key.toLowerCase() === 's') {
       speakRussian(word.lemma, loadSettings().speechRate);
     }

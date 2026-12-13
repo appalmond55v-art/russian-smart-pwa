@@ -17,7 +17,8 @@ export const DEFAULT_SETTINGS = {
   soundEnabled: true,
   speechRate: 0.9,
   theme: 'light',
-  vocabDirection: 'ru-ja' // 'ru-ja' | 'ja-ru'
+  vocabDirection: 'ru-ja', // 'ru-ja' | 'ja-ru'
+  vocabShuffle: false
 };
 
 export function normalizeLemma(text) {
@@ -153,9 +154,50 @@ export function createInitialSrs(initialStatus = 'new') {
   };
 }
 
+// rating: 'again' | 'hard' | 'good' | 'easy'（演習パズルは 'again' / 'good' の2段階を使用）
 export function computeNextSrs(current, rating) {
   const now = Date.now();
   const base = current || createInitialSrs('new');
+  const prevInterval = base.intervalDays || 0;
+  const prevEase = base.ease || 2.3;
+
+  if (rating === 'hard') {
+    const reps = Math.max(1, base.reps || 0);
+    const intervalDays = prevInterval <= 1
+      ? 1
+      : Math.min(180, Math.max(prevInterval + 1, Math.round(prevInterval * 1.2)));
+    return {
+      reps,
+      intervalDays,
+      ease: Math.max(1.3, Number((prevEase - 0.15).toFixed(2))),
+      status: 'learning',
+      nextReviewAt: now + intervalDays * 86400000,
+      lastReviewedAt: now,
+      lastRating: 'hard',
+      goodCount: base.goodCount || 0,
+      againCount: base.againCount || 0
+    };
+  }
+
+  if (rating === 'easy') {
+    const reps = (base.reps || 0) + 1;
+    const ease = Math.min(3.0, Number((prevEase + 0.15).toFixed(2)));
+    const intervalDays = reps === 1
+      ? 4
+      : Math.min(240, Math.max(prevInterval + 2, Math.round(Math.max(prevInterval, 2) * ease * 1.3)));
+    return {
+      reps,
+      intervalDays,
+      ease,
+      status: 'mastered',
+      nextReviewAt: now + intervalDays * 86400000,
+      lastReviewedAt: now,
+      lastRating: 'easy',
+      goodCount: (base.goodCount || 0) + 1,
+      againCount: base.againCount || 0
+    };
+  }
+
   if (rating === 'good') {
     const reps = (base.reps || 0) + 1;
     const ease = Math.min(2.8, Number(((base.ease || 2.3) + 0.1).toFixed(2)));
@@ -171,6 +213,7 @@ export function computeNextSrs(current, rating) {
       status: reps >= 2 ? 'mastered' : 'learning',
       nextReviewAt: now + intervalDays * 86400000,
       lastReviewedAt: now,
+      lastRating: 'good',
       goodCount: (base.goodCount || 0) + 1,
       againCount: base.againCount || 0
     };
@@ -184,9 +227,20 @@ export function computeNextSrs(current, rating) {
     status: 'review',
     nextReviewAt: now,
     lastReviewedAt: now,
+    lastRating: 'again',
     goodCount: base.goodCount || 0,
     againCount: (base.againCount || 0) + 1
   };
+}
+
+// 評価ボタンに表示する「次回の復習タイミング」プレビュー
+export function previewNextIntervalLabel(srs, rating) {
+  const next = computeNextSrs(srs, rating);
+  const d = next.intervalDays || 0;
+  if (d === 0) return '今日中';
+  if (d < 30) return `${d}日後`;
+  if (d < 365) return `${Math.round(d / 30)}か月後`;
+  return '1年後';
 }
 
 export function formatIntervalLabel(srs) {

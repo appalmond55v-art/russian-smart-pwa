@@ -1,4 +1,4 @@
-const CACHE_NAME = 'russkiy-lab-v4';
+const CACHE_NAME = 'russkiy-lab-v5';
 const CORE_ASSETS = [
   './',
   './index.html',

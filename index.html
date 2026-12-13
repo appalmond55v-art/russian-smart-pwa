@@ -154,9 +154,12 @@
             <button type="button" class="seg-btn" data-vmode="list" id="btn-vocab-mode-list">一覧リスト</button>
           </div>
 
-          <button type="button" class="direction-toggle" id="btn-vocab-direction" title="出題方向を切り替え">
-            <span class="dir-pill" id="vocab-direction-label">🇷🇺 ロシア語 → 🇯🇵 日本語</span>
-          </button>
+          <div class="vocab-toolbar-right">
+            <button type="button" class="direction-toggle shuffle-toggle" id="btn-vocab-shuffle" aria-pressed="false" title="カードの順番をランダムにシャッフル">🔀 シャッフル</button>
+            <button type="button" class="direction-toggle" id="btn-vocab-direction" title="出題方向を切り替え">
+              <span class="dir-pill" id="vocab-direction-label">🇷🇺 ロシア語 → 🇯🇵 日本語</span>
+            </button>
+          </div>
         </div>
 
         <!-- Card Exercise Mode -->
