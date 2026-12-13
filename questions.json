@@ -655,5 +655,867 @@
         "showInPrompt": true
       }
     ]
+  },
+  {
+    "id": "q16",
+    "category": "対格（女性形容詞＋女性名詞）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "毎晩、私はテレビでロシアの番組を見ます。",
+    "sentenceParts": ["Ка́ждый ве́чер я смотрю́ ", null, " ", null, " по телеви́зору."],
+    "blanks": [
+      { "answer": "ру́сскую", "hint": "ру́сский（女性・対格単数）" },
+      { "answer": "переда́чу", "hint": "переда́ча（女性・対格単数）" }
+    ],
+    "tiles": ["ру́сскую", "переда́чу", "ру́сская", "переда́ча", "переда́чи"],
+    "fullSentence": "Ка́ждый ве́чер я смотрю́ ру́сскую переда́чу по телеви́зору.",
+    "explanation": "他動詞 смотре́ть（見る）の直接目的語は対格をとります。女性名詞 переда́ча は語尾 -а が -у に変わって「переда́чу」、修飾する女性形容詞 ру́сская は語尾 -ая が -ую に変わって「ру́сскую」になります。",
+    "words": [
+      {
+        "lemma": "переда́ча",
+        "meaning": "番組・放送",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: переда́чи / 対: переда́чу",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "смотре́ть",
+        "meaning": "見る・観る",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я смотрю́ / они́ смо́трят",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "телеви́зор",
+        "meaning": "テレビ",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: телеви́зора / 対: телеви́зор",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "対格（人称代名詞 меня́）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "あなたは私と私の兄をよく知っていますか？",
+    "sentenceParts": ["Ты хорошо́ ", null, " ", null, " и моего́ бра́та?"],
+    "blanks": [
+      { "answer": "зна́ешь", "hint": "знать（2人称単数）" },
+      { "answer": "меня́", "hint": "я の対格" }
+    ],
+    "tiles": ["зна́ешь", "меня́", "зна́ю", "мне", "я"],
+    "fullSentence": "Ты хорошо́ зна́ешь меня́ и моего́ бра́та?",
+    "explanation": "主語が「ты」なので第1変化動詞 знать は「зна́ешь」になります。他動詞 знать（〜を知っている）の目的語は対格をとるため、1人称代名詞 я の対格「меня́」を使います。",
+    "words": [
+      {
+        "lemma": "знать",
+        "meaning": "知っている・わかる",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я зна́ю / они́ зна́ют",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "я",
+        "meaning": "私（1人称代名詞）",
+        "pos": "other",
+        "posLabel": "代",
+        "forms": "生・対: меня́ / 与: мне / 造: мно́й",
+        "preset": false,
+        "showInPrompt": false
+      }
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "生格（所有 у + 生格）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "私の父は古い車を持っています。",
+    "sentenceParts": ["У ", null, " ", null, " есть ста́рая маши́на."],
+    "blanks": [
+      { "answer": "моего́", "hint": "мой（男性・生格単数）" },
+      { "answer": "отца́", "hint": "оте́ц（男性・生格単数、出没母音）" }
+    ],
+    "tiles": ["моего́", "отца́", "мой", "оте́ц", "отцу́"],
+    "fullSentence": "У моего́ отца́ есть ста́рая маши́на.",
+    "explanation": "「〜は…を持っている」は前置詞「у + 生格 + есть + 主格」で表します。男性所有代名詞 мой の生格は「моего́」、男性名詞 оте́ц は出没母音 е が落ちて「отца́」になります。",
+    "words": [
+      {
+        "lemma": "оте́ц",
+        "meaning": "父・父親",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: отца́ / 対: отца́",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "маши́на",
+        "meaning": "車・自動車",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: маши́ны / 対: маши́ну",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "ста́рый",
+        "meaning": "古い・年老いた",
+        "pos": "adj",
+        "posLabel": "形",
+        "forms": "男: ста́рый / 女: ста́рая / 中: ста́рое",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "生格（数詞 2・3・4 + 生格単数）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "机の上にノートが2冊と鉛筆が3本置いてあります。",
+    "sentenceParts": ["На столе́ лежа́т две ", null, " и три ", null, "."],
+    "blanks": [
+      { "answer": "тетра́ди", "hint": "тетра́дь（女性軟変化・生格単数）" },
+      { "answer": "карандаша́", "hint": "каранда́ш（男性・生格単数）" }
+    ],
+    "tiles": ["тетра́ди", "карандаша́", "тетра́дь", "каранда́ш", "карандаше́й"],
+    "fullSentence": "На столе́ лежа́т две тетра́ди и три карандаша́.",
+    "explanation": "数詞の2（два/две）・3（три）・4（четы́ре）の後ろの名詞は生格単数になります。軟音記号で終わる女性名詞 тетра́дь は「тетра́ди」、男性名詞 каранда́ш は語尾にアクセントが移り「карандаша́」になります。",
+    "words": [
+      {
+        "lemma": "тетра́дь",
+        "meaning": "ノート・帳面",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: тетра́ди / 対: тетра́дь",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "каранда́ш",
+        "meaning": "鉛筆",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: карандаша́ / 対: каранда́ш",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "стол",
+        "meaning": "机・テーブル",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: стола́ / 対: стол",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "与格（年齢表現）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "私の姉は21歳です。",
+    "sentenceParts": ["", null, " ", null, " два́дцать оди́н год."],
+    "blanks": [
+      { "answer": "Мое́й", "hint": "моя́（女性・与格単数）" },
+      { "answer": "сестре́", "hint": "сестра́（女性・与格単数）" }
+    ],
+    "tiles": ["Мое́й", "сестре́", "Моя́", "сестра́", "сестры́"],
+    "fullSentence": "Мое́й сестре́ два́дцать оди́н год.",
+    "explanation": "ロシア語で年齢を言うときは「（人・与格）+ 年齢」の構文をとります。女性所有代名詞 моя́ の与格は「Мое́й」、女性名詞 сестра́ の与格は語尾 -е が付いて「сестре́」になります。",
+    "words": [
+      {
+        "lemma": "сестра́",
+        "meaning": "姉・妹・姉妹",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: сестры́ / 対: сестру́（与: сестре́）",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "год",
+        "meaning": "年・歳",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: го́да / 複生: лет（数詞表現）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "与格（動詞 помога́ть + 与格）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "息子はいつも家でお母さんを手伝います。",
+    "sentenceParts": ["Сын всегда́ ", null, " ", null, " до́ма."],
+    "blanks": [
+      { "answer": "помога́ет", "hint": "помога́ть（3人称単数）" },
+      { "answer": "ма́ме", "hint": "ма́ма（女性・与格単数）" }
+    ],
+    "tiles": ["помога́ет", "ма́ме", "помога́ю", "ма́му", "ма́ма"],
+    "fullSentence": "Сын всегда́ помога́ет ма́ме до́ма.",
+    "explanation": "動詞 помога́ть（手伝う・助ける）は日本語では「〜を」と訳しても、ロシア語では必ず与格を要求します。主語 сын（3人称単数）で「помога́ет」、女性名詞 ма́ма の与格は「ма́ме」です。",
+    "words": [
+      {
+        "lemma": "помога́ть",
+        "meaning": "手伝う・助ける（＋与格）",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я помога́ю / они́ помога́ют",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "ма́ма",
+        "meaning": "母・お母さん",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: ма́мы / 対: ма́му（与: ма́ме）",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "сын",
+        "meaning": "息子",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: сы́на / 対: сы́на（複: сыновья́）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q22",
+    "category": "造格（道具・手段の造格）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "子どもたちは緑の鉛筆で絵を描いています。",
+    "sentenceParts": ["Де́ти рису́ют ", null, " ", null, "."],
+    "blanks": [
+      { "answer": "зелёным", "hint": "зелёный（男性・造格単数）" },
+      { "answer": "карандашо́м", "hint": "каранда́ш（男性・造格単数）" }
+    ],
+    "tiles": ["зелёным", "карандашо́м", "зелёный", "каранда́ш", "карандаша́"],
+    "fullSentence": "Де́ти рису́ют зелёным карандашо́м.",
+    "explanation": "「〜を使って（道具・手段）」は前置詞なしの造格で表します。男性形容詞 зелёный の造格は「зелёным」、ш で終わる男性名詞 каранда́ш は力点のある語尾 -о́м が付いて「карандашо́м」になります。",
+    "words": [
+      {
+        "lemma": "рисова́ть",
+        "meaning": "絵を描く",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я рису́ю / они́ рису́ют",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "зелёный",
+        "meaning": "緑色の",
+        "pos": "adj",
+        "posLabel": "形",
+        "forms": "男: зелёный / 女: зелёная / 中: зелёное",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "де́ти",
+        "meaning": "子どもたち",
+        "pos": "noun",
+        "posLabel": "名・複",
+        "forms": "生: дете́й / 対: дете́й（単: ребёнок）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "造格（с + 中性形容詞・名詞）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "私たちは温かいミルク入りのコーヒーを飲みます。",
+    "sentenceParts": ["Мы пьём ко́фе с ", null, " ", null, "."],
+    "blanks": [
+      { "answer": "тёплым", "hint": "тёплый（中性・造格単数）" },
+      { "answer": "молоко́м", "hint": "молоко́（中性・造格単数）" }
+    ],
+    "tiles": ["тёплым", "молоко́м", "тёплое", "молоко́", "молока́"],
+    "fullSentence": "Мы пьём ко́фе с тёплым молоко́м.",
+    "explanation": "「〜入り・〜と一緒に」を表す前置詞 с の後ろは造格になります。中性名詞 молоко́ の造格は -о́м の「молоко́м」、修飾する中性形容詞 тёплое の造格は -ым の「тёплым」になります。",
+    "words": [
+      {
+        "lemma": "молоко́",
+        "meaning": "牛乳・ミルク",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "生: молока́ / 対: молоко́（造: молоко́м）",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "тёплый",
+        "meaning": "温かい・暖かい",
+        "pos": "adj",
+        "posLabel": "形",
+        "forms": "男: тёплый / 女: тёплая / 中: тёплое",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "ко́фе",
+        "meaning": "コーヒー（不変化男性名詞）",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "不変化（全格同形: ко́фе）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "前置格（場所 на + 前置格）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "私の友人は5階に住んでいます。",
+    "sentenceParts": ["Мой друг живёт на ", null, " ", null, "."],
+    "blanks": [
+      { "answer": "пя́том", "hint": "пя́тый（男性・前置格単数）" },
+      { "answer": "этаже́", "hint": "эта́ж（男性・前置格単数）" }
+    ],
+    "tiles": ["пя́том", "этаже́", "пя́тый", "эта́ж", "этажа́"],
+    "fullSentence": "Мой друг живёт на пя́том этаже́.",
+    "explanation": "階を表す эта́ж は前置詞 на と組み合わせて「на + 前置格」で場所を示します。順序数詞 пя́тый（第5の）は形容詞と同じく男性前置格「пя́том」、男性名詞 эта́ж は語尾にアクセントが移り「этаже́」になります。",
+    "words": [
+      {
+        "lemma": "эта́ж",
+        "meaning": "階・フロア",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: этажа́ / 対: эта́ж（前: этаже́）",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "пя́тый",
+        "meaning": "5番目の・第5の",
+        "pos": "adj",
+        "posLabel": "形・数",
+        "forms": "男: пя́тый / 女: пя́тая / 中: пя́тое",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "жить",
+        "meaning": "住む・生きる",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я живу́ / они́ живу́т",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q25",
+    "category": "前置格（中性 -ие 名詞）",
+    "categoryKey": "cases",
+    "level": "A1",
+    "promptJa": "学生たちは中心街の大きな建物で学んでいます。",
+    "sentenceParts": ["Студе́нты у́чатся в ", null, " ", null, " в це́нтре."],
+    "blanks": [
+      { "answer": "большо́м", "hint": "большо́й（中性・前置格単数）" },
+      { "answer": "зда́нии", "hint": "зда́ние（中性 -ие・前置格 -ии）" }
+    ],
+    "tiles": ["большо́м", "зда́нии", "большо́е", "зда́ние", "зда́ния"],
+    "fullSentence": "Студе́нты у́чатся в большо́м зда́нии в це́нтре.",
+    "explanation": "場所を表す「в + 前置格」です。-ие で終わる中性名詞 зда́ние の前置格は例外的に語尾 -ии をとるため「зда́нии」、修飾する中性形容詞 большо́е の前置格は「большо́м」になります。",
+    "words": [
+      {
+        "lemma": "зда́ние",
+        "meaning": "建物・ビル",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "生: зда́ния / 対: зда́ние（前: зда́нии）",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "большо́й",
+        "meaning": "大きい・広い",
+        "pos": "adj",
+        "posLabel": "形",
+        "forms": "男: большо́й / 女: больша́я / 中: большо́е",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "учи́ться",
+        "meaning": "学ぶ・通学する",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я учу́сь / они́ у́чатся",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q26",
+    "category": "動詞現在変化（第1変化）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "夕方、私たちは宿題をして休みます。",
+    "sentenceParts": ["Ве́чером мы ", null, " дома́шнее зада́ние и ", null, "."],
+    "blanks": [
+      { "answer": "де́лаем", "hint": "де́лать（1人称複数）" },
+      { "answer": "отдыха́ем", "hint": "отдыха́ть（1人称複数）" }
+    ],
+    "tiles": ["де́лаем", "отдыха́ем", "де́лают", "отдыха́ет", "де́лаю"],
+    "fullSentence": "Ве́чером мы де́лаем дома́шнее зада́ние и отдыха́ем.",
+    "explanation": "-ать で終わる規則的な第1変化動詞は、主語「мы（私たち）」に対して語尾 -ем をとります。したがって де́лать →「де́лаем」、отдыха́ть →「отдыха́ем」になります。",
+    "words": [
+      {
+        "lemma": "де́лать",
+        "meaning": "する・作る",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я де́лаю / они́ де́лают",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "отдыха́ть",
+        "meaning": "休む・休息する",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я отдыха́ю / они́ отдыха́ют",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "зада́ние",
+        "meaning": "課題・宿題",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "生: зада́ния / 対: зада́ние",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q27",
+    "category": "動詞現在変化（第2変化）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "私は毎日新しい単語を学び、よく覚えています。",
+    "sentenceParts": ["Я ка́ждый день ", null, " но́вые слова́ и хорошо́ ", null, " их."],
+    "blanks": [
+      { "answer": "учу́", "hint": "учи́ть（1人称単数・ч+у）" },
+      { "answer": "по́мню", "hint": "по́мнить（1人称単数）" }
+    ],
+    "tiles": ["учу́", "по́мню", "у́чит", "по́мнят", "учу́сь"],
+    "fullSentence": "Я ка́ждый день учу́ но́вые слова́ и хорошо́ по́мню их.",
+    "explanation": "主語「я」に対する第2変化動詞です。учи́ть は正書法規則により ч の後ろに ю ではなく у を書いて「учу́」（目的語をとる他動詞なので再帰の учу́сь ではない）、по́мнить は「по́мню」となります。",
+    "words": [
+      {
+        "lemma": "учи́ть",
+        "meaning": "学ぶ・暗記する・教える",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я учу́ / они́ у́чат",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "по́мнить",
+        "meaning": "覚えている・記憶している",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я по́мню / они́ по́мнят",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "сло́во",
+        "meaning": "単語・言葉",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "生: сло́ва / 複主: слова́",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q28",
+    "category": "不規則動詞（хоте́ть）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "私は映画館に行きたいですが、彼らは家にいたがっています。",
+    "sentenceParts": ["Я ", null, " пойти́ в кино́, а они́ ", null, " оста́ться до́ма."],
+    "blanks": [
+      { "answer": "хочу́", "hint": "хоте́ть（1人称単数・т→ч）" },
+      { "answer": "хотя́т", "hint": "хоте́ть（3人称複数・第2変化型）" }
+    ],
+    "tiles": ["хочу́", "хотя́т", "хо́чет", "хоти́м", "хо́чут"],
+    "fullSentence": "Я хочу́ пойти́ в кино́, а они́ хотя́т оста́ться до́ма.",
+    "explanation": "混合変化の不規則動詞 хоте́ть（〜したい）は、単数では子音交替 т → ч を伴う第1変化型（я хочу́）、複数では第2変化型（они́ хотя́т）をとるのが4級の最重要ポイントです。",
+    "words": [
+      {
+        "lemma": "хоте́ть",
+        "meaning": "〜したい・欲する",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я хочу́ / они́ хотя́т",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "оста́ться",
+        "meaning": "残る・留まる",
+        "pos": "verb",
+        "posLabel": "動・完",
+        "forms": "я оста́нусь / они́ оста́нутся",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "кино́",
+        "meaning": "映画・映画館（不変化）",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "不変化（全格同形: кино́）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q29",
+    "category": "不規則動詞（мочь）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "手伝ってくれますか？私は窓を開けることができません。",
+    "sentenceParts": ["Ты ", null, " помо́чь мне? Я не ", null, " откры́ть окно́."],
+    "blanks": [
+      { "answer": "мо́жешь", "hint": "мочь（2人称単数・г→ж）" },
+      { "answer": "могу́", "hint": "мочь（1人称単数・г 保持）" }
+    ],
+    "tiles": ["мо́жешь", "могу́", "мо́жет", "мо́гут", "можу́"],
+    "fullSentence": "Ты мо́жешь помо́чь мне? Я не могу́ откры́ть окно́.",
+    "explanation": "可能を表す不規則動詞 мочь（〜できる）は、1人称単数「я могу́」と3人称複数「они́ мо́гут」のみ г を保ち、2人称単数「ты мо́жешь」など他の人称では子音交替 г → ж とアクセント移動が起こります。",
+    "words": [
+      {
+        "lemma": "мочь",
+        "meaning": "〜できる（可能）",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я могу́ / ты мо́жешь / они́ мо́гут",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "откры́ть",
+        "meaning": "開ける・開く",
+        "pos": "verb",
+        "posLabel": "動・完",
+        "forms": "я откро́ю / они́ откро́ют",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "окно́",
+        "meaning": "窓",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "生: окна́ / 対: окно́（複: о́кна）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q30",
+    "category": "動詞の過去形（性・数一致）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "昨日アンナは図書館にいて、子どもたちは中庭で遊んでいました。",
+    "sentenceParts": ["Вчера́ А́нна ", null, " в библиоте́ке, а де́ти ", null, " во дворе́."],
+    "blanks": [
+      { "answer": "была́", "hint": "быть（過去・女性単数）" },
+      { "answer": "игра́ли", "hint": "игра́ть（過去・複数）" }
+    ],
+    "tiles": ["была́", "игра́ли", "был", "бы́ли", "игра́ла"],
+    "fullSentence": "Вчера́ А́нна была́ в библиоте́ке, а де́ти игра́ли во дворе́.",
+    "explanation": "ロシア語の過去形は主語の性・数に一致させます（男性 -л、女性 -ла、中性 -ло、複数 -ли）。女性名 А́нна には語尾にアクセントが移る「была́」、複数名詞 де́ти には「игра́ли」を使います。",
+    "words": [
+      {
+        "lemma": "быть",
+        "meaning": "いる・ある・〜である",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "過去: был / была́ / бы́ло / бы́ли",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "игра́ть",
+        "meaning": "遊ぶ・演奏する・スポーツをする",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я игра́ю / они́ игра́ют",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "библиоте́ка",
+        "meaning": "図書館",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: библиоте́ки / 対: библиоте́ку",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q31",
+    "category": "動詞の体（習慣 vs 1回の完了）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "普段私は市場で果物を買いますが、昨日はスーパーで買いました。",
+    "sentenceParts": ["Обы́чно я ", null, " фру́кты на ры́нке, но вчера́ ", null, " их в суперма́ркете."],
+    "blanks": [
+      { "answer": "покупа́ю", "hint": "покупа́ть（不完了体・習慣）" },
+      { "answer": "купи́ла", "hint": "купи́ть（完了体過去・女性）" }
+    ],
+    "tiles": ["покупа́ю", "купи́ла", "куплю́", "покупа́ла", "ку́пит"],
+    "fullSentence": "Обы́чно я покупа́ю фру́кты на ры́нке, но вчера́ купи́ла их в суперма́ркете.",
+    "explanation": "обы́чно（普段）を伴う反復・習慣には不完了体 покупа́ть の現在形「покупа́ю」、вчера́（昨日）の1回限りの完了した買い物には完了体 купи́ть の過去形「купи́ла」を使います。",
+    "words": [
+      {
+        "lemma": "покупа́ть",
+        "meaning": "買う（不完了体）",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я покупа́ю / они́ покупа́ют",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "фру́кты",
+        "meaning": "果物・フルーツ",
+        "pos": "noun",
+        "posLabel": "名・複",
+        "forms": "生: фру́ктов / 対: фру́кты",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "ры́нок",
+        "meaning": "市場・マーケット",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: ры́нка / 対: ры́нок（前: на ры́нке）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q32",
+    "category": "動詞の体（過程 vs 結果の達成）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "彼は長い間その問題を解いていましたが、ついに解き終えました。",
+    "sentenceParts": ["Он до́лго ", null, " зада́чу и наконе́ц ", null, " её."],
+    "blanks": [
+      { "answer": "реша́л", "hint": "реша́ть（不完了体過去・過程）" },
+      { "answer": "реши́л", "hint": "реши́ть（完了体過去・達成）" }
+    ],
+    "tiles": ["реша́л", "реши́л", "реша́ет", "реши́т", "реша́ли"],
+    "fullSentence": "Он до́лго реша́л зада́чу и наконе́ц реши́л её.",
+    "explanation": "до́лго（長い間）のように動作の継続・過程を表す場合は不完了体「реша́л」、наконе́ц（ついに）のように結果の達成・完了を表す場合は完了体「реши́л」を選ぶのが体の基本対比です。",
+    "words": [
+      {
+        "lemma": "реша́ть",
+        "meaning": "解く・解決する・決める（不完了体）",
+        "pos": "verb",
+        "posLabel": "動・不完",
+        "forms": "я реша́ю / они́ реша́ют",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "реши́ть",
+        "meaning": "解き終える・決心する（完了体）",
+        "pos": "verb",
+        "posLabel": "動・完",
+        "forms": "я решу́ / они́ реша́т",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "зада́ча",
+        "meaning": "問題・課題",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: зада́чи / 対: зада́чу",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q33",
+    "category": "移動の動詞（идти́ vs ходи́ть）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "今私は職場へ向かっています。毎日そこへ歩いて通っています。",
+    "sentenceParts": ["Сейча́с я ", null, " на рабо́ту, я ка́ждый день ", null, " туда́ пешко́м."],
+    "blanks": [
+      { "answer": "иду́", "hint": "идти́（定動詞・今一方向へ）" },
+      { "answer": "хожу́", "hint": "ходи́ть（不定動詞・毎日の往復）" }
+    ],
+    "tiles": ["иду́", "хожу́", "идёт", "хо́дит", "е́ду"],
+    "fullSentence": "Сейча́с я иду́ на рабо́ту, я ка́ждый день хожу́ туда́ пешко́м.",
+    "explanation": "徒歩での移動は идти́ / ходи́ть を使います。сейча́с（今まさに一方向へ移動中）には定動詞「иду́」、ка́ждый день（毎日の習慣的な往復）には不定動詞「хожу́」（1人称単数で д → ж）を使います。",
+    "words": [
+      {
+        "lemma": "идти́",
+        "meaning": "（歩いて一方向へ）行く・向かう",
+        "pos": "verb",
+        "posLabel": "動・定",
+        "forms": "я иду́ / они́ иду́т",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "ходи́ть",
+        "meaning": "（歩いて往復・習慣的に）通う・歩く",
+        "pos": "verb",
+        "posLabel": "動・不定",
+        "forms": "я хожу́ / они́ хо́дят",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "пешко́м",
+        "meaning": "歩いて・徒歩で",
+        "pos": "other",
+        "posLabel": "副",
+        "forms": "不変化（副詞）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q34",
+    "category": "移動の動詞（е́хать vs е́здить）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "今私たちは空港へ向かっています。普段はそこへ地下鉄で行きます。",
+    "sentenceParts": ["Сейча́с мы ", null, " в аэропо́рт, а обы́чно мы ", null, " туда́ на метро́."],
+    "blanks": [
+      { "answer": "е́дем", "hint": "е́хать（定動詞・乗り物で今）" },
+      { "answer": "е́здим", "hint": "е́здить（不定動詞・乗り物で習慣）" }
+    ],
+    "tiles": ["е́дем", "е́здим", "идём", "хо́дим", "е́дут"],
+    "fullSentence": "Сейча́с мы е́дем в аэропо́рт, а обы́чно мы е́здим туда́ на метро́.",
+    "explanation": "地下鉄（на метро́）など乗り物での移動には е́хать / е́здить を使います。今一方向へ向かっているときは定動詞「е́дем」、普段の反復・往復には不定動詞「е́здим」を選びます。",
+    "words": [
+      {
+        "lemma": "е́хать",
+        "meaning": "（乗り物で一方向へ）行く・乗っていく",
+        "pos": "verb",
+        "posLabel": "動・定",
+        "forms": "я е́ду / они́ е́дут",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "е́здить",
+        "meaning": "（乗り物で往復・習慣的に）通う・旅行する",
+        "pos": "verb",
+        "posLabel": "動・不定",
+        "forms": "я е́зжу / они́ е́здят",
+        "preset": false,
+        "showInPrompt": false
+      },
+      {
+        "lemma": "метро́",
+        "meaning": "地下鉄（不変化）",
+        "pos": "noun",
+        "posLabel": "名・中",
+        "forms": "不変化（全格同形: метро́）",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
+  },
+  {
+    "id": "q35",
+    "category": "移動の動詞（過去の往復経験）",
+    "categoryKey": "verbs",
+    "level": "A1",
+    "promptJa": "去年私たちは日本へ行き、昨日は美術館へ行ってきました。",
+    "sentenceParts": ["В про́шлом году́ мы ", null, " в Япо́нию, а вчера́ ", null, " в музе́й."],
+    "blanks": [
+      { "answer": "е́здили", "hint": "е́здить（過去・乗り物で往復した）" },
+      { "answer": "ходи́ли", "hint": "ходи́ть（過去・徒歩/近場へ往復した）" }
+    ],
+    "tiles": ["е́здили", "ходи́ли", "е́хали", "шли", "пое́хали"],
+    "fullSentence": "В про́шлом году́ мы е́здили в Япо́нию, а вчера́ ходи́ли в музе́й.",
+    "explanation": "過去形で「〜へ行ってきた（往復して戻った）」という経験を表すときは不定動詞の過去形を使います。海外への遠距離移動には乗り物の「е́здили」、市内の美術館訪問には「ходи́ли」を用います。",
+    "words": [
+      {
+        "lemma": "музе́й",
+        "meaning": "美術館・博物館",
+        "pos": "noun",
+        "posLabel": "名・男",
+        "forms": "生: музе́я / 対: музе́й",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "про́шлый",
+        "meaning": "去年の・前の・過去の",
+        "pos": "adj",
+        "posLabel": "形",
+        "forms": "男: про́шлый / 女: про́шлая / 中: про́шлое",
+        "preset": false,
+        "showInPrompt": true
+      },
+      {
+        "lemma": "Япо́ния",
+        "meaning": "日本",
+        "pos": "noun",
+        "posLabel": "名・女",
+        "forms": "生: Япо́нии / 対: Япо́нию",
+        "preset": false,
+        "showInPrompt": true
+      }
+    ]
   }
 ]
