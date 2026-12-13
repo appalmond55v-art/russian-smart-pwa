@@ -351,6 +351,48 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
     render();
   }
 
+  function lookupDistractorReason(q, chosenText) {
+    const map = q?.distractorReasons;
+    if (!map || typeof map !== 'object' || !chosenText) return '';
+    if (typeof map[chosenText] === 'string' && map[chosenText].trim()) {
+      return map[chosenText].trim();
+    }
+    const targetNorm = normalizeLemma(chosenText);
+    for (const [key, val] of Object.entries(map)) {
+      if (normalizeLemma(key) === targetNorm && typeof val === 'string' && val.trim()) {
+        return val.trim();
+      }
+    }
+    return '';
+  }
+
+  function buildDistractorCalloutHtml(q) {
+    if (state.isCorrect) return '';
+    const items = [];
+    q.blanks.forEach((blank, idx) => {
+      const chosen = state.filled[idx]?.text;
+      if (!chosen || normalizeLemma(chosen) === normalizeLemma(blank.answer)) return;
+      const reason = lookupDistractorReason(q, chosen);
+      if (!reason) return;
+      items.push({ blankIndex: idx + 1, chosen, reason });
+    });
+    if (!items.length) return '';
+
+    return `
+      <div class="distractor-callout" id="puzzle-distractor-callout" role="note">
+        <div class="distractor-callout-title">⚠️ 選んだ選択肢が合わない理由</div>
+        <ul class="distractor-callout-list">
+          ${items.map((item) => `
+            <li>
+              <span class="distractor-chip ru-text">${escapeHtml(item.chosen)}</span>
+              <span class="distractor-reason">${escapeHtml(item.reason)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
   function render() {
     const q = currentQuestion();
     if (!q) {
@@ -425,6 +467,8 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
       })
       .join('');
 
+    const distractorCalloutHtml = state.answered ? buildDistractorCalloutHtml(q) : '';
+
     const explanationHtml = state.answered
       ? `
         <div class="explanation-panel" id="puzzle-explanation-panel">
@@ -432,6 +476,8 @@ export function createPuzzleController({ getBaseQuestions, onVocabChanged, onSta
             <span>${state.isCorrect ? '✓ 正解！自然なロシア語文が完成しました' : `✕ 惜しい！正解は「${q.blanks.map((b) => b.answer).join(' / ')}」です`}</span>
             <span class="badge">${formatIntervalLabel(srs)}</span>
           </div>
+
+          ${distractorCalloutHtml}
 
           <div class="full-sentence-reveal">
             <span class="full-sentence-ru ru-text">${escapeHtml(q.fullSentence)}</span>

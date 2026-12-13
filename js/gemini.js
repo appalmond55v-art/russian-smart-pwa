@@ -217,6 +217,18 @@ export async function generateRelatedPuzzle({ category = '格変化・動詞活�
       },
       fullSentence: { type: 'string' },
       explanation: { type: 'string' },
+      distractorList: {
+        type: 'array',
+        description: 'tiles に含まれる不正解選択肢（3語）それぞれの1行文法理由',
+        items: {
+          type: 'object',
+          properties: {
+            tile: { type: 'string', description: 'tiles 内の不正解タイル文字列' },
+            reason: { type: 'string', description: 'その形が何格・何人称で、なぜこの空欄に入らないかの1行解説（日本語）' }
+          },
+          required: ['tile', 'reason']
+        }
+      },
       words: {
         type: 'array',
         items: {
@@ -233,7 +245,7 @@ export async function generateRelatedPuzzle({ category = '格変化・動詞活�
         }
       }
     },
-    required: ['category', 'categoryKey', 'level', 'promptJa', 'sentenceParts', 'blanks', 'tiles', 'fullSentence', 'explanation', 'words']
+    required: ['category', 'categoryKey', 'level', 'promptJa', 'sentenceParts', 'blanks', 'tiles', 'fullSentence', 'explanation', 'distractorList', 'words']
   };
 
   const prompt = `あなたはロシア語検定対策の作問者です。日本語話者向けに、文脈穴埋めパズル問題を1問新しく作成してJSONで返してください。
@@ -245,6 +257,7 @@ export async function generateRelatedPuzzle({ category = '格変化・動詞活�
 - sentenceParts には null（空欄）をちょうど2つ含め、blanks 配列の長さと一致させること。
 - sentenceParts の null に blanks[0].answer, blanks[1].answer を順に当てはめると fullSentence と完全一致すること。
 - tiles には正解2語を必ず含み、同じ語の別の格変化・活用など紛らわしい選択肢3語を加えて計5個にすること。
+- distractorList には不正解選択肢3語すべてについて、その選択肢が「何格・何人称・どの語形であり、なぜこの文脈では不適切か」を1行の日本語で必ず記載すること。
 - ロシア語には結合アクセント記号 U+0301 を正しく付与すること。
 - words にはこの文の重要単語を2〜3語含めること（名詞は「生: ... / 対: ...」、動詞は「я ... / они́ ...」）。`;
 
@@ -257,6 +270,18 @@ export async function generateRelatedPuzzle({ category = '格変化・動詞活�
   const tileSet = new Set(q.tiles || []);
   for (const b of q.blanks) tileSet.add(b.answer);
   q.tiles = Array.from(tileSet);
+
+  // Convert distractorList into distractorReasons map compatible with questions.json
+  const reasonMap = {};
+  if (Array.isArray(q.distractorList)) {
+    for (const item of q.distractorList) {
+      if (item && typeof item.tile === 'string' && typeof item.reason === 'string' && item.reason.trim()) {
+        reasonMap[item.tile.trim()] = item.reason.trim();
+      }
+    }
+  }
+  delete q.distractorList;
+  q.distractorReasons = reasonMap;
   return q;
 }
 

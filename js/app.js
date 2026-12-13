@@ -12,6 +12,8 @@ import {
 import { createPuzzleController } from './puzzle.js';
 import { createVocabController } from './vocab.js';
 import { createSettingsController } from './settings.js';
+import { initCheatSheetDrawer } from './cheatsheet.js';
+import { createDrillController } from './drill.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -22,12 +24,14 @@ function escapeHtml(str) {
 }
 
 const VIEW_TITLES = {
+  drill: '基礎ドリル',
   puzzle: '文脈パズル演習',
   vocab: 'マイ単語帳',
   settings: '設定・データ移行'
 };
 
 let baseQuestions = [];
+let drillCtrl = null;
 let puzzleCtrl = null;
 let vocabCtrl = null;
 let settingsCtrl = null;
@@ -244,6 +248,14 @@ async function initApp() {
   seedPresetVocabFromQuestions(baseQuestions);
 
   // Initialize controllers
+  drillCtrl = createDrillController({
+    onStatsChanged: () => {
+      refreshGlobalIndicators();
+      settingsCtrl?.refresh();
+    },
+    showToast
+  });
+
   puzzleCtrl = createPuzzleController({
     getBaseQuestions: () => baseQuestions,
     onVocabChanged: (opts) => {
@@ -291,9 +303,11 @@ async function initApp() {
   });
   document.getElementById('mobile-settings-shortcut')?.addEventListener('click', () => navigateTo('settings'));
 
+  drillCtrl.init();
   puzzleCtrl.init();
   vocabCtrl.init();
   settingsCtrl.init();
+  initCheatSheetDrawer();
   refreshGlobalIndicators();
   registerServiceWorker();
 }
